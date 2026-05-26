@@ -16,7 +16,8 @@ tree2list :: Tree -> [Int]
 tree2list Nil = []
 tree2list (Node a left right) = tree2list left ++ [a] ++ tree2list right
 
-heapSort = tree2list . heapify 
+{- @theorem heapSort_correct : ∀ xs : List Int, heapSort (heapSort xs) = heapSort xs -}
+heapSort = tree2list . heapify
 
 main = do
     print $ heapSort [5,2,8,1,3,7,9]

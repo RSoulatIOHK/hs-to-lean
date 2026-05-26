@@ -35,9 +35,15 @@ data Tree2 = Nil | Nod Int Tree2 Tree2
 -- functions
 ----------------------------
 
--- simplest function
-add :: Int -> Int -> Int 
-add a b = a + b
+{- @theorem add_comm : ∀ a b : Int, addTest a b = addTest b a -}
+addTest :: Int -> Int -> Int 
+addTest a b = a + b
+
+{- @theorem sub_comm : ∀ a b : Int, subTest a b = subTest b a -}
+{- @theorem sub_anti_comm : ∀ a b : Int, subTest a b = - (subTest b a) -}
+subTest :: Int -> Int -> Int
+subTest a b = a - b
+
 
 -- implicit type signature --> unsure if possible
 -- minus a b = a - b

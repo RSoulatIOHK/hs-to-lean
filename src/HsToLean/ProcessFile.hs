@@ -343,8 +343,8 @@ intermediateHsBindsToBinds
 
 intermediateHsBindToBinds :: HsBind GhcPs -> Binds 
 intermediateHsBindToBinds decl = case decl of 
-    FunBind _ name matches _ -> 
-        let funName = (occNameString . occName . unXRec @(GhcPass 'Parsed)) name 
+    FunBind _ name matches ->
+        let funName = (occNameString . occName . unXRec @(GhcPass 'Parsed)) name
             matchPs = map (\(L _ (Match _ _ pats body)) -> 
                 let boundVar = map intermediatePatts pats       
                     bodyExpr = intermediateGRHSs body       
@@ -473,7 +473,7 @@ intermediateLHsBindLR
 -}
 intermediateLHsBindLR :: LHsBindLR GhcPs GhcPs -> Binds
 intermediateLHsBindLR (L _ bind) = case bind of 
-    FunBind _ id matches _ -> intermediateHsBindToBinds bind
+    FunBind _ id matches -> intermediateHsBindToBinds bind
     _ -> EmptyB
 
 
@@ -481,7 +481,7 @@ intermediateLHsBindLR (L _ bind) = case bind of
 
 intermediateMatchGroup :: MatchGroup GhcPs (LHsExpr GhcPs) -> [MatchPair]
 intermediateMatchGroup = \case
-    MG ext (L _ matches) _ -> map intermediateLMatch matches 
+    MG ext (L _ matches) -> map intermediateLMatch matches
 
 intermediateLMatch :: LMatch GhcPs (LHsExpr GhcPs) -> MatchPair
 intermediateLMatch (L _ match) = case match of 
@@ -510,7 +510,7 @@ intermediateTyClDecl decl = case decl of
             dataDefnCons = getDataCons dataDef
             typeData = getDataDefnNewOrData dataDef 
         in TyClassD (DataDecls {defn_type = typeData, data_name = dataName, qualTy_var = tyVarStr, dataDefn_cons = dataDefnCons, deriv_clause = dataDeriv})
-    ClassDecl _ cntxt tyCon tyVar fix _ metSig mets _ _ _ -> 
+    ClassDecl _ _ cntxt tyCon tyVar fix _ metSig mets _ _ _ ->
         let className = (occNameString . occName . unXRec @(GhcPass 'Parsed)) tyCon 
             tyVarStr = intermediateQTyVars tyVar 
             methodS = map intermediateSigToSigs (map unLoc metSig)
@@ -534,14 +534,15 @@ intermediateQTyVar (L _ (UserTyVar _ _ (L _ name))) =  occNameString (occName na
 --
 --
 
-getDataDefnNewOrData :: HsDataDefn GhcPs -> NoD 
-getDataDefnNewOrData (HsDataDefn _ nod _ _ _ _ _) = case nod of 
-    NewType -> NewTy 
-    DataType -> DataTy
+getDataDefnNewOrData :: HsDataDefn GhcPs -> NoD
+-- In GHC 9.6 dd_ND was removed from HsDataDefn; NewOrData is now encoded in DataDefnCons
+getDataDefnNewOrData (HsDataDefn _ _ _ _ cons _) = case cons of
+    NewTypeCon _     -> NewTy
+    DataTypeCons _ _ -> DataTy
 
-getDataDerivClause :: HsDataDefn GhcPs -> [Types] 
-getDataDerivClause (HsDataDefn _ nod contxt _ kind cons derv) =
-    if not (null derv) then getHsDeriving derv else [] 
+getDataDerivClause :: HsDataDefn GhcPs -> [Types]
+getDataDerivClause (HsDataDefn _ _ _ _ _ derv) =
+    if not (null derv) then getHsDeriving derv else []
 
 
 getHsDeriving :: [LHsDerivingClause GhcPs] -> [Types]
@@ -559,8 +560,13 @@ getDerivClauseTys tys = case tys of
 --
 --
 
+-- In GHC 9.6, dd_cons :: DataDefnCons (LConDecl pass) rather than [LConDecl pass]
+dataDefnConsList :: DataDefnCons a -> [a]
+dataDefnConsList (NewTypeCon c)      = [c]
+dataDefnConsList (DataTypeCons _ cs) = cs
+
 getDataCons :: HsDataDefn GhcPs -> [DefnConsDetails]
-getDataCons (HsDataDefn _ nod contxt _ kind cons derv) = map getConDecl cons 
+getDataCons (HsDataDefn _ _ _ _ cons _) = map getConDecl (dataDefnConsList cons)
 
 
 getConDecl :: LConDecl GhcPs -> DefnConsDetails 

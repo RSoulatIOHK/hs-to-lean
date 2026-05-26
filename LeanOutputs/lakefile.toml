@@ -1,0 +1,19 @@
+name = "HsToLean"
+
+[[require]]
+name = "Blaster"
+git = "https://github.com/input-output-hk/Lean-blaster"
+rev = "main"
+
+# Generated library targets (managed by hs-to-lean):
+[[lean_lib]]
+name = "HeapSort"
+
+[[lean_lib]]
+name = "Lambda"
+
+[[lean_lib]]
+name = "Simple"
+
+[[lean_lib]]
+name = "TestFunctions"

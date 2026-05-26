@@ -1,0 +1,46 @@
+{"synthetic": false,
+ "outputs":
+ {"o": ["16717232522472893152"],
+  "i": "17500231015448997427",
+  "c": "15260277594642804605"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/Users/romainsoulat/hs-to-lean/LeanOutputs/.lake/packages/Blaster/.lake/build/lib/lean:/Users/romainsoulat/hs-to-lean/LeanOutputs/.lake/build/lib/lean /Users/romainsoulat/.elan/toolchains/leanprover--lean4---v4.24.0/bin/lean /Users/romainsoulat/hs-to-lean/LeanOutputs/TestFunctions.lean -o /Users/romainsoulat/hs-to-lean/LeanOutputs/.lake/build/lib/lean/TestFunctions.olean -i /Users/romainsoulat/hs-to-lean/LeanOutputs/.lake/build/lib/lean/TestFunctions.ilean -c /Users/romainsoulat/hs-to-lean/LeanOutputs/.lake/build/ir/TestFunctions.c --setup /Users/romainsoulat/hs-to-lean/LeanOutputs/.lake/build/ir/TestFunctions.setup.json --json",
+   "level": "trace"},
+  {"message":
+   "TestFunctions.lean:68:6: unused variable `y`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "TestFunctions.lean:68:11: unused variable `ys`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "TestFunctions.lean:79:4: unused variable `pi`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "TestFunctions.lean:93:7: unused variable `b`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message": "TestFunctions.lean:168:2: ✅ Valid", "level": "info"},
+  {"message":
+   "TestFunctions.lean:168:2: declaration uses 'blasterProven' (SMT-verified, no proof term)",
+   "level": "warning"}],
+ "inputs":
+ [["TestFunctions:deps",
+   [["deps",
+     [["HsToLean/TestFunctions:extraDep", [["@HsToLean:extraDep", "1723"]]],
+      ["imports",
+       [["Blaster transitive imports (legacy)", "3386098275308595416"],
+        ["Blaster:importAllArts", "5775718168776855131"]]]]],
+    ["libs",
+     [["import dynlibs",
+       [["/Users/romainsoulat/hs-to-lean/LeanOutputs/.lake/packages/Blaster/.lake/build/lib/libBlaster.dylib",
+         "15655314266982832990"]]],
+      ["package external libraries", "1723"],
+      ["module dynlibs", "1723"],
+      ["module plugins", "1723"]]]]],
+  ["Lean 4.24.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b",
+   "1165570713881806064"],
+  ["/Users/romainsoulat/hs-to-lean/LeanOutputs/TestFunctions.lean",
+   "16402527024652216915"],
+  ["options", "1723"],
+  ["Module.leanArgs: #[]", "1723"]],
+ "depHash": "13050604933878957669"}

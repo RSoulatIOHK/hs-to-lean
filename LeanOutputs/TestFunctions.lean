@@ -1,3 +1,5 @@
+import Blaster
+
 def frac   : Float := 
 1 / 2
 
@@ -50,8 +52,13 @@ open Tree2
 
 
 
-def add  (a : Int) (b : Int) : Int := 
+def addTest  (a : Int) (b : Int) : Int := 
 a + b
+
+
+
+def subTest  (a : Int) (b : Int) : Int := 
+a - b
 
 
 
@@ -160,3 +167,13 @@ do
     IO.print $ calculateRandom 2
 
 
+
+
+theorem add_comm : ∀ a b : Int, addTest a b = addTest b a := by
+  blaster (timeout: 10)
+
+theorem sub_comm : ∀ a b : Int, subTest a b = subTest b a := by
+  blaster (timeout: 10)
+
+theorem sub_anti_comm : ∀ a b : Int, subTest a b = - (subTest b a) := by
+  blaster (timeout: 10)
